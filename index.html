@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Virtual Linear & Digital IC Lab - Phase 1</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>VIRTUAL LINEAR &amp; DIGITAL IC LAB</b><span>EZ-style CRO · PSU CH1/CH2 · PHY 403A trainer · breadboard · supply · function generator · CRO · MNA solver · digital IC layer</span></header>
+<div id="tb">
+ <button data-t="wire" class="on">Wire</button><button data-t="R">Resistor</button><button data-t="C">Capacitor</button><button data-t="D">Diode (A→K)</button><button data-t="ic">µA741</button><select id="ict"><option>7400</option><option>7402</option><option>7404</option><option>7408</option><option>7432</option><option>7486</option><option>74266</option><option>7474</option></select><button data-t="dic">Place digital IC</button><button data-t="sw">Switch</button><button data-t="led">LED</button><button data-t="lp">Logic probe</button><button data-t="ck">Clock</button>
+ <button data-t="p1">CH1 probe</button><button data-t="p2">CH2 probe</button><button data-t="edit">Set value</button><button data-t="del">Delete</button>
+ <input id="val" type="text" list="stdr" value="10k" title="Value for R / C, e.g. 4.7k, 100n">
+ <datalist id="stdr"><option value="1k"><option value="10k"><option value="100k"><option value="470k"><option value="1M"></datalist><button id="demo">Load demo: inverting amp</button><button id="save">Save</button><button id="load">Load</button><button id="reset">Reset</button>
+</div>
+<main>
+ <section id="bb"><div id="hint"></div><svg id="sv" viewBox="0 0 640 440"></svg><div id="msg"></div>
+ <small>Click two holes to place a part. Holes in the same 5-hole strip (a–e or f–j of one column) and each full rail are connected; the centre gap isolates the halves. The strip under the first click turns green. µA741 DIP-8 pins: 1 offset null, 2 IN−, 3 IN+, 4 V−, 5 offset null, 6 OUT, 7 V+, 8 NC (notch at pin 1 end).</small></section>
+ <aside>
+  <div class="pn"><h3>REGULATED DC POWER SUPPLY (CH1 · CH2, 0–30 V)</h3>
+   <div class="row"><label>CH1 V</label><input id="vp" type="range" min="0" max="30" step=".1" value="12"><span class="lcd" id="dvp"></span></div>
+   <div class="row"><label>CH2 V</label><input id="vn" type="range" min="0" max="30" step=".1" value="12"><span class="lcd" id="dvn"></span></div>
+   <div class="row"><label>I limit</label><input id="il" type="range" min="10" max="500" step="10" value="100"><span class="lcd" id="dil"></span></div>
+   <div class="row"><button id="pw" class="on">OUTPUT ON</button><span class="lcd" id="dip">CH1 0 mA</span><span class="lcd" id="dim">CH2 0 mA</span><span><i class="led" id="oc"></i>OVER LIMIT</span></div>
+   <small>Channels are independent and floating, like the bench unit: for ±12 V wire CH1+ → +rail, CH2− → −rail and join CH1− and CH2+ to GND.</small></div>
+  <div class="pn"><h3>FUNCTION GENERATOR (terminal FG, 50 Ω)</h3>
+   <div class="row"><label>Wave</label><select id="wv"><option>sine</option><option>square</option><option>triangle</option><option>dc</option></select>
+   <label>Peak V</label><input id="am" type="number" step=".1" value="1"><label>Hz</label><input id="fr" type="number" value="1000"></div></div>
+  <div class="pn"><h3>LINEAR &amp; DIGITAL IC TRAINER PHY 403A</h3><div class="row"><button id="tpw" class="on">POWER ON</button><button id="trs">RESET (flip-flops)</button><button id="pls">PULSER (hold)</button></div><div class="row"><label>Var ±</label><input id="vt" type="range" min="0" max="15" step=".1" value="15"><span class="lcd" id="dvt">±15.0 V</span></div><div class="row"><label>Switches</label><span id="tsw"></span></div><div class="row"><label>Indicators</label><span id="tld"></span></div><small>Wire to the S0–S9 / L0–L9 / clock / PLS / supply terminals under the breadboard. 7-segment display and fixed resistor sockets are not modelled yet (use the resistor tool).</small></div>
+  <div class="pn"><h3>DIGITAL LAB (TTL powered from trainer +5V)</h3><div class="row"><label>Clock Hz</label><input id="cf" type="number" min=".1" max="10" step=".1" value="1"></div><pre id="dst" style="margin:4px 0;color:#e0b84a;white-space:pre-wrap"></pre><select id="ex"></select><pre id="exd" style="white-space:pre-wrap;margin:4px 0;color:#9aa29b"></pre><small>Behavioural 3-state model (H/L/X), no propagation delay or analogue loading; LEDs have an implied resistor.</small></div>
+  <div class="pn"><h3>CRO</h3><canvas id="scope" width="520" height="320"></canvas>
+   <div class="row"><label style="color:#e0c040">CH1 V/div</label><select id="v1"></select><select id="c1"><option>DC</option><option>AC</option><option>GND</option></select>
+   <label style="color:#40d0e0">CH2 V/div</label><select id="v2"></select><select id="c2"><option>DC</option><option>AC</option><option>GND</option></select></div>
+   <div class="row"><label>Time/div</label><select id="td"></select><select id="tsrc"><option value="0">Trig CH1</option><option value="1">Trig CH2</option></select><select id="ts"><option value="1">Slope +</option><option value="-1">Slope −</option></select><label>Level</label><input id="tl" type="number" step=".1" value="0"></div>
+   <div id="meas"></div></div>
+ </aside>
+</main>
+<script src="script.js"></script></body></html>
