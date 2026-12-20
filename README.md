@@ -16,13 +16,14 @@ A browser-based virtual lab for practising **Linear and Digital IC Applications*
 
 ## Project structure
 
+```
 .
 ├── index.html   # markup and toolbar
 ├── style.css    # styling
 ├── script.js    # solver, components, digital ICs, scope, UI
 ├── LICENSE
 └── README.md
-
+```
 
 ## Disclaimer
 
